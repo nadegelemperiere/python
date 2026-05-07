@@ -19,6 +19,7 @@ Run: `python3 _build/build.py`
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -295,7 +296,7 @@ def render_toc(toc_tokens) -> str:
     )
 
 
-def render_lesson_main(meta: dict, html_body: str, prev_page, next_page, all_pages) -> str:
+def render_lesson_main(meta: dict, html_body: str, prev_page, next_page, all_pages, base_path: str = "/") -> str:
     section_title = meta.get("section", "")
     title = meta.get("title", "Untitled")
     eyebrow = (
@@ -304,7 +305,7 @@ def render_lesson_main(meta: dict, html_body: str, prev_page, next_page, all_pag
     )
     breadcrumb = (
         '<nav class="breadcrumbs" aria-label="Breadcrumb">'
-        '<a href="/">Home</a>'
+        f'<a href="{base_path}">Home</a>'
         f'<span class="breadcrumbs-sep">›</span>'
         f'<span>{section_title}</span>'
         f'<span class="breadcrumbs-sep">›</span>'
@@ -343,10 +344,10 @@ def render_lesson_main(meta: dict, html_body: str, prev_page, next_page, all_pag
     )
 
 
-def render_landing_main(nav) -> str:
+def render_landing_main(nav, base_path: str = "/") -> str:
     cards = []
     for s in nav["sections"]:
-        first_page_url = s["pages"][0]["url"] if s["pages"] else "/"
+        first_page_url = s["pages"][0]["url"] if s["pages"] else base_path
         cards.append(f'''
         <a class="section-card" href="{first_page_url}">
           <div class="section-card-icon">
@@ -364,11 +365,11 @@ def render_landing_main(nav) -> str:
       <span class="hero-badge">Open textbook · {sum(len(s["pages"]) for s in nav["sections"])} lessons</span>
       <h1 class="hero-title">{nav["site_subtitle"]}</h1>
       <p class="hero-tagline">A modern, hands-on introduction to data science: from formatting your first notebook to writing simulations and reading charts critically. Built for high-school and early-college learners.</p>
-      <a class="hero-cta" href="/notebook/">
+      <a class="hero-cta" href="{base_path}notebook/">
         Start with notebooks
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
-      <a class="hero-cta-secondary" href="/python-problems/">Browse problems →</a>
+      <a class="hero-cta-secondary" href="{base_path}python-problems/">Browse problems →</a>
     </section>
 
     <section class="section-grid">{"".join(cards)}</section>
@@ -381,8 +382,20 @@ def build():
     nav = json.loads(NAV_FILE.read_text(encoding="utf-8"))
     site_name = nav["site_name"]
     site_subtitle = nav["site_subtitle"]
-    site_url = nav["site_url"].rstrip("/")
+    site_url = os.environ.get("SITE_URL", nav["site_url"]).rstrip("/")
     year = "2026"
+
+    base_path = os.environ.get("BASE_PATH", "/").strip()
+    if not base_path.startswith("/"):
+        base_path = "/" + base_path
+    if not base_path.endswith("/"):
+        base_path = base_path + "/"
+
+    # Re-prefix nav URLs with the base path so internal links resolve when
+    # the site is served from a sub-path (e.g. /python/ on github.io).
+    for s in nav["sections"]:
+        for p in s["pages"]:
+            p["url"] = f"{base_path}{p['slug']}/"
 
     # Flat list of pages in nav order
     all_pages = []
@@ -402,7 +415,7 @@ def build():
 
     # ---- Generate each lesson page ----
     for slug, (meta, body) in pages.items():
-        url = f"/{slug}/"
+        url = f"{base_path}{slug}/"
         html_body, toc_tokens = md_to_html(body)
 
         # Search index entry
@@ -423,7 +436,7 @@ def build():
 
         sidebar = render_sidebar(nav, url)
         toc_html = render_toc(toc_tokens)
-        main_html = render_lesson_main(meta, html_body, prev_page, next_page, all_pages)
+        main_html = render_lesson_main(meta, html_body, prev_page, next_page, all_pages, base_path)
 
         # Compute description
         first_para = re.search(r"<p>(.+?)</p>", html_body, re.DOTALL)
@@ -448,7 +461,7 @@ def build():
             layout_modifier="" if toc_tokens else " layout--no-toc",
             main_modifier="",
             year=year,
-            root="/",
+            root=base_path,
         )
 
         out_dir = ROOT / slug
@@ -456,22 +469,22 @@ def build():
         (out_dir / "index.html").write_text(page_html, encoding="utf-8")
 
     # ---- Landing page ----
-    sidebar = render_sidebar(nav, "/")
-    main_html = render_landing_main(nav)
+    sidebar = render_sidebar(nav, base_path)
+    main_html = render_landing_main(nav, base_path)
     description = "An open, modern textbook introducing data science through Python. From notebooks and Markdown to loops, conditionals, and Monte-Carlo simulations."
     landing_html = PAGE_TEMPLATE.format(
         title=site_subtitle,
         site_name=site_name,
         site_subtitle=site_subtitle,
         description=description,
-        canonical=f"{site_url}/",
+        canonical=f"{site_url}{base_path}",
         sidebar=sidebar,
         main=main_html,
         toc_aside="",
         layout_modifier=" layout--no-toc",
         main_modifier=" main--landing",
         year=year,
-        root="/",
+        root=base_path,
     )
     (ROOT / "index.html").write_text(landing_html, encoding="utf-8")
 
@@ -481,12 +494,12 @@ def build():
     (home_dir / "index.html").write_text(landing_html, encoding="utf-8")
 
     # ---- 404 page ----
-    not_found_main = '''
+    not_found_main = f'''
     <section class="hero">
       <span class="hero-badge">404</span>
       <h1 class="hero-title">Page not found</h1>
       <p class="hero-tagline">The page you're looking for doesn't exist (anymore?). Try the table of contents on the left, or jump back to the homepage.</p>
-      <a class="hero-cta" href="/">← Back to home</a>
+      <a class="hero-cta" href="{base_path}">← Back to home</a>
     </section>
     '''
     not_found_html = PAGE_TEMPLATE.format(
@@ -494,14 +507,14 @@ def build():
         site_name=site_name,
         site_subtitle=site_subtitle,
         description="Page not found.",
-        canonical=f"{site_url}/404",
+        canonical=f"{site_url}{base_path}404",
         sidebar=sidebar,
         main=not_found_main,
         toc_aside="",
         layout_modifier=" layout--no-toc",
         main_modifier=" main--landing",
         year=year,
-        root="/",
+        root=base_path,
     )
     (ROOT / "404.html").write_text(not_found_html, encoding="utf-8")
 
@@ -514,7 +527,7 @@ def build():
     )
 
     # ---- sitemap.xml ----
-    sitemap_urls = [f"{site_url}/"]
+    sitemap_urls = [f"{site_url}{base_path}"]
     for p in all_pages:
         sitemap_urls.append(f"{site_url}{p['url']}")
     sitemap_xml = (
@@ -527,7 +540,7 @@ def build():
 
     # ---- robots.txt ----
     (ROOT / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n",
+        f"User-agent: *\nAllow: /\nSitemap: {site_url}{base_path}sitemap.xml\n",
         encoding="utf-8",
     )
 

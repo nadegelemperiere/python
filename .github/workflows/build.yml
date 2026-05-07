@@ -29,7 +29,13 @@ jobs:
         run: pip install markdown pymdown-extensions
 
       - name: Build site
+        env:
+          BASE_PATH: /python/
+          SITE_URL: https://nadegelemperiere.github.io
         run: python3 _build/build.py
+
+      - name: Drop CNAME (custom domain not configured for this deployment)
+        run: rm -f CNAME
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
