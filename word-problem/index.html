@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Word problem solving — Thinking in Data</title>
+<meta name="description" content="A word problem describes a real-world situation in everyday language. Your job is to translate that situation into Python that can analyze data and solve the…">
+<link rel="canonical" href="https://data-science-curriculum.org/word-problem/">
+<meta property="og:title" content="Word problem solving — Thinking in Data">
+<meta property="og:description" content="A word problem describes a real-world situation in everyday language. Your job is to translate that situation into Python that can analyze data and solve the…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://data-science-curriculum.org/word-problem/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  // Apply theme before render to prevent flash
+  (function() {
+    try {
+      var t = localStorage.getItem('tid-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-site-root="/">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">π</span>
+      <span class="brand-text">
+        <span>Thinking in Data</span>
+        <small>A Python Journey from Logic to Insight</small>
+      </span>
+    </a>
+    <span class="header-spacer"></span>
+
+    <div class="header-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" class="search-input" placeholder="Search lessons…  (⌘K)" aria-label="Search">
+      <div class="search-results" role="listbox" aria-label="Search results"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn menu-btn" type="button" data-action="toggle-menu" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/" aria-label="GitHub repository" rel="noopener" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.79 23.4c.6.11.82-.26.82-.58v-2c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 016 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0012 .3"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-action="toggle-theme" aria-label="Toggle theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-section"><h3 class="sidebar-title">Markup Languages</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/notebook/"><span class="sidebar-num">1</span><span class="sidebar-text">Notebooks and Colab</span></a></li><li><a class="sidebar-link" href="/markdown/"><span class="sidebar-num">2</span><span class="sidebar-text">Markdown</span></a></li><li><a class="sidebar-link" href="/latex/"><span class="sidebar-num">3</span><span class="sidebar-text">LaTeX</span></a></li><li><a class="sidebar-link" href="/markup-languages-exercises/"><span class="sidebar-num">4</span><span class="sidebar-text">Exercises</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Python Lessons</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/operators/"><span class="sidebar-num">1</span><span class="sidebar-text">Operators and types</span></a></li><li><a class="sidebar-link" href="/variables/"><span class="sidebar-num">2</span><span class="sidebar-text">Variables and Assignment</span></a></li><li><a class="sidebar-link" href="/functions/"><span class="sidebar-num">3</span><span class="sidebar-text">Functions</span></a></li><li><a class="sidebar-link" href="/conditionals/"><span class="sidebar-num">4</span><span class="sidebar-text">Booleans and Conditionals</span></a></li><li><a class="sidebar-link" href="/bounded-loops/"><span class="sidebar-num">5</span><span class="sidebar-text">Bounded Loops</span></a></li><li><a class="sidebar-link" href="/unbounded-loops/"><span class="sidebar-num">6</span><span class="sidebar-text">Unbounded Loops</span></a></li><li><a class="sidebar-link" href="/variables-exercises/"><span class="sidebar-num">7</span><span class="sidebar-text">Exercises</span></a></li><li><a class="sidebar-link" href="/python-problems/"><span class="sidebar-num">8</span><span class="sidebar-text">Problems</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Data Science</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/graphes/"><span class="sidebar-num">1</span><span class="sidebar-text">Introduction to Data Visualization</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Methodology</h3><ul class="sidebar-list"><li><a class="sidebar-link is-active" href="/word-problem/"><span class="sidebar-num">1</span><span class="sidebar-text">Word problem solving</span></a></li><li><a class="sidebar-link" href="/tracing/"><span class="sidebar-num">2</span><span class="sidebar-text">Tracing a code</span></a></li></ul></div>
+  </aside>
+
+  <main class="main" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="breadcrumbs-sep">›</span><span>Methodology</span><span class="breadcrumbs-sep">›</span><span>Word problem solving</span></nav><article class="content">  <div class="lesson-eyebrow">Methodology</div>  <h1>Word problem solving</h1>  <h2 id="what-is-a-word-problem">What is a word problem?</h2>
+<p>A word problem describes a real-world situation in everyday language. Your job is to translate that situation into Python that can analyze data and solve the problem.</p>
+<p>In data science, code written to solve a problem must do more than compute an answer for the specific numbers in the statement. It should handle different data — the data you have today, new data you collect tomorrow, or any similar data in the future.</p>
+<div class="callout"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="callout-body"><div class="callout-title">The golden rule</div><p><strong>Variables hold the raw data from the problem. Python performs the calculations.</strong></p></div></div>
+
+<pre><code>Pre-calculating values manually defeats the purpose of writing adaptable code. When Python performs the computations, the code adapts as data changes.
+</code></pre>
+<h2 id="the-five-step-method">The five-step method</h2>
+<h3 id="1-read-understand">1 — Read &amp; understand</h3>
+<p>Read the problem carefully and identify:</p>
+<ul>
+<li><strong>Given information</strong> — what data do you have?</li>
+<li><strong>Goal</strong> — what must be found or computed?</li>
+<li><strong>Constraints</strong> — are there conditions or limits?</li>
+</ul>
+<h3 id="2-extract-data-units">2 — Extract data &amp; units</h3>
+<p>List all numerical values <em>with their units</em>. A small table is often the cleanest way:</p>
+<ul>
+<li>Each number is recorded with its unit (dollars, meters, seconds, …).</li>
+<li>Conversion factors are noted.</li>
+<li>The meaning of each number is identified.</li>
+</ul>
+<h3 id="3-name-variables-assign-raw-data">3 — Name variables &amp; assign raw data</h3>
+<p>Variables should store the <strong>original data</strong> from step 2 — not pre-computed results.</p>
+<p>Descriptive variable names should include units:</p>
+<ul>
+<li>✅ <code>price_in_dollars</code>, <code>distance_km</code>, <code>time_seconds</code></li>
+<li>❌ <code>x</code>, <code>p</code>, <code>num</code></li>
+</ul>
+<p>Variables represent the changeable parts of the problem. Storing original data lets Python recalculate when values change.</p>
+<h3 id="4-plan-the-calculation">4 — Plan the calculation</h3>
+<p>Before coding, write the formula or algorithm in plain language:</p>
+<ul>
+<li>What mathematical operations are needed?</li>
+<li>In what order should calculations occur?</li>
+<li>Will intermediate results be needed?</li>
+</ul>
+<h3 id="5-implement-verify">5 — Implement &amp; verify</h3>
+<p>Write the code following the plan from step 4:</p>
+<ul>
+<li>Store intermediate results in named variables.</li>
+<li>Add comments to explain the logic.</li>
+<li>Test on values you can predict.</li>
+<li>Check the answer for <em>reasonableness</em>.</li>
+</ul>
+<h2 id="worked-example-the-pizza-party">Worked example — the pizza party</h2>
+<blockquote>
+<p>A school class of 24 students is ordering pizza for a party. Each large pizza costs $12.50 and has 8 slices. Each student eats an average of 3 slices. There is an 8 % sales tax, and the class wants to add a 15 % tip on the pre-tax amount. Calculate the total cost per student.</p>
+</blockquote>
+<h3 id="step-1-read-understand">Step 1 — Read &amp; understand</h3>
+<ul>
+<li><strong>Given.</strong> 24 students, 3 slices/student, 8 slices/pizza, $12.50/pizza, 8 % tax, 15 % tip.</li>
+<li><strong>Goal.</strong> Total cost per student.</li>
+<li><strong>Constraints.</strong> Account for tax and tip correctly.</li>
+</ul>
+<h3 id="step-2-extract-data-units">Step 2 — Extract data &amp; units</h3>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align: right;">Value</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of students</td>
+<td style="text-align: right;">24</td>
+<td></td>
+</tr>
+<tr>
+<td>Slices per student</td>
+<td style="text-align: right;">3</td>
+<td></td>
+</tr>
+<tr>
+<td>Slices per pizza</td>
+<td style="text-align: right;">8</td>
+<td></td>
+</tr>
+<tr>
+<td>Price per pizza</td>
+<td style="text-align: right;">12.50</td>
+<td>dollars</td>
+</tr>
+<tr>
+<td>Sales tax rate</td>
+<td style="text-align: right;">0.08</td>
+<td></td>
+</tr>
+<tr>
+<td>Tip rate</td>
+<td style="text-align: right;">0.15</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="step-3-name-variables">Step 3 — Name variables</h3>
+<pre><code class="language-python">number_of_students = 24
+slices_per_student = 3
+slices_per_pizza = 8
+price_per_pizza_dollars = 12.50
+sales_tax_rate = 0.08
+tip_rate = 0.15
+</code></pre>
+<h3 id="step-4-plan-the-calculation">Step 4 — Plan the calculation</h3>
+<ol>
+<li>Total slices needed = students × slices/student.</li>
+<li>Pizzas needed = ceil(total slices / slices per pizza).</li>
+<li>Subtotal = pizzas × price per pizza.</li>
+<li>Tip = subtotal × tip rate.</li>
+<li>Tax = subtotal × tax rate.</li>
+<li>Total = subtotal + tip + tax.</li>
+<li>Cost per student = total / number of students.</li>
+</ol>
+<h3 id="step-5-implement-verify">Step 5 — Implement &amp; verify</h3>
+<pre><code class="language-python">number_of_students = 24
+slices_per_student = 3
+slices_per_pizza = 8
+price_per_pizza_dollars = 12.50
+sales_tax_rate = 0.08
+tip_rate = 0.15
+
+total_slices_needed = number_of_students * slices_per_student
+pizzas_needed = (total_slices_needed // slices_per_pizza + 1)
+
+subtotal_dollars = pizzas_needed * price_per_pizza_dollars
+tip_dollars = subtotal_dollars * tip_rate
+tax_dollars = subtotal_dollars * sales_tax_rate
+total_cost_dollars = subtotal_dollars + tip_dollars + tax_dollars
+cost_per_student_dollars = total_cost_dollars / number_of_students
+
+print(&quot;=== PIZZA PARTY COST BREAKDOWN ===&quot;)
+print(&quot;Total slices needed:&quot;, total_slices_needed)
+print(&quot;Pizzas to order:&quot;, pizzas_needed)
+print(&quot;Subtotal: $&quot;, subtotal_dollars)
+print(&quot;Tip (15%): $&quot;, tip_dollars)
+print(&quot;Tax (8%):  $&quot;, tax_dollars)
+print(&quot;Total cost: $&quot;, total_cost_dollars)
+print(&quot;Cost per student: $&quot;, cost_per_student_dollars)
+</code></pre>
+<h3 id="verification">Verification</h3>
+<ul>
+<li>9 pizzas for 24 students eating 3 slices each — reasonable ✓</li>
+<li>About $5.77 per student with tax and tip — realistic ✓</li>
+<li>Tip and tax percentages are applied to the pre-tax amount ✓</li>
+</ul>
+<h2 id="common-errors-to-avoid">Common errors to avoid</h2>
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Non-descriptive variable names</div><pre><code class="language-python">x = 24
+y = 3
+z = x * y    # what does this calculate?
+</code></pre>
+<p>vs.</p>
+<pre><code class="language-python">number_of_students = 24
+slices_per_student = 3
+total_slices = number_of_students * slices_per_student
+</code></pre></div></div>
+
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Omitting units</div><p>Always include units in variable names. Verify unit consistency. When mixing units (meters and kilometers, …), convert first.</p></div></div>
+
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Failing to verify</div><p>Always sanity-check the answer in real-world context. If <code>cost_per_student = $10,000</code>, something is wrong.</p></div></div>
+
+<div class="callout callout--success"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="callout-body"><div class="callout-title">Take-away</div><p>The key to solving word problems is <strong>systematic translation</strong> from natural language to code. Take your time on each step, and always verify your work.</p></div></div>  <nav class="lesson-nav" aria-label="Lesson navigation"><a class="lesson-nav-item lesson-nav-item--prev" href="/graphes/">  <div class="lesson-nav-label">← Previous</div>  <div class="lesson-nav-title">Introduction to Data Visualization</div></a><a class="lesson-nav-item lesson-nav-item--next" href="/tracing/">  <div class="lesson-nav-label">Next →</div>  <div class="lesson-nav-title">Tracing a code</div></a></nav></article>
+  </main>
+
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link" href="#what-is-a-word-problem">What is a word problem?</a></li><li><a class="toc-link" href="#the-five-step-method">The five-step method</a></li><li class="toc-h3"><a class="toc-link" href="#1-read-understand">1 — Read &amp; understand</a></li><li class="toc-h3"><a class="toc-link" href="#2-extract-data-units">2 — Extract data &amp; units</a></li><li class="toc-h3"><a class="toc-link" href="#3-name-variables-assign-raw-data">3 — Name variables &amp; assign raw data</a></li><li class="toc-h3"><a class="toc-link" href="#4-plan-the-calculation">4 — Plan the calculation</a></li><li class="toc-h3"><a class="toc-link" href="#5-implement-verify">5 — Implement &amp; verify</a></li><li><a class="toc-link" href="#worked-example-the-pizza-party">Worked example — the pizza party</a></li><li class="toc-h3"><a class="toc-link" href="#step-1-read-understand">Step 1 — Read &amp; understand</a></li><li class="toc-h3"><a class="toc-link" href="#step-2-extract-data-units">Step 2 — Extract data &amp; units</a></li><li class="toc-h3"><a class="toc-link" href="#step-3-name-variables">Step 3 — Name variables</a></li><li class="toc-h3"><a class="toc-link" href="#step-4-plan-the-calculation">Step 4 — Plan the calculation</a></li><li class="toc-h3"><a class="toc-link" href="#step-5-implement-verify">Step 5 — Implement &amp; verify</a></li><li class="toc-h3"><a class="toc-link" href="#verification">Verification</a></li><li><a class="toc-link" href="#common-errors-to-avoid">Common errors to avoid</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>© 2026 Thinking in Data. Open educational resource.</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/operators/">Get started</a>
+      <a href="/python-problems/">Practice problems</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markdown.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-latex.min.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

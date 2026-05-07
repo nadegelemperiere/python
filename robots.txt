@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://data-science-curriculum.org/sitemap.xml

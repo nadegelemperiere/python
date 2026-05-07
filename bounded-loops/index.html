@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Bounded Loops — Thinking in Data</title>
+<meta name="description" content="A bounded loop repeats a block of instructions a fixed number of times.">
+<link rel="canonical" href="https://data-science-curriculum.org/bounded-loops/">
+<meta property="og:title" content="Bounded Loops — Thinking in Data">
+<meta property="og:description" content="A bounded loop repeats a block of instructions a fixed number of times.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://data-science-curriculum.org/bounded-loops/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  // Apply theme before render to prevent flash
+  (function() {
+    try {
+      var t = localStorage.getItem('tid-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-site-root="/">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">π</span>
+      <span class="brand-text">
+        <span>Thinking in Data</span>
+        <small>A Python Journey from Logic to Insight</small>
+      </span>
+    </a>
+    <span class="header-spacer"></span>
+
+    <div class="header-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" class="search-input" placeholder="Search lessons…  (⌘K)" aria-label="Search">
+      <div class="search-results" role="listbox" aria-label="Search results"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn menu-btn" type="button" data-action="toggle-menu" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/" aria-label="GitHub repository" rel="noopener" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.79 23.4c.6.11.82-.26.82-.58v-2c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 016 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0012 .3"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-action="toggle-theme" aria-label="Toggle theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-section"><h3 class="sidebar-title">Markup Languages</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/notebook/"><span class="sidebar-num">1</span><span class="sidebar-text">Notebooks and Colab</span></a></li><li><a class="sidebar-link" href="/markdown/"><span class="sidebar-num">2</span><span class="sidebar-text">Markdown</span></a></li><li><a class="sidebar-link" href="/latex/"><span class="sidebar-num">3</span><span class="sidebar-text">LaTeX</span></a></li><li><a class="sidebar-link" href="/markup-languages-exercises/"><span class="sidebar-num">4</span><span class="sidebar-text">Exercises</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Python Lessons</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/operators/"><span class="sidebar-num">1</span><span class="sidebar-text">Operators and types</span></a></li><li><a class="sidebar-link" href="/variables/"><span class="sidebar-num">2</span><span class="sidebar-text">Variables and Assignment</span></a></li><li><a class="sidebar-link" href="/functions/"><span class="sidebar-num">3</span><span class="sidebar-text">Functions</span></a></li><li><a class="sidebar-link" href="/conditionals/"><span class="sidebar-num">4</span><span class="sidebar-text">Booleans and Conditionals</span></a></li><li><a class="sidebar-link is-active" href="/bounded-loops/"><span class="sidebar-num">5</span><span class="sidebar-text">Bounded Loops</span></a></li><li><a class="sidebar-link" href="/unbounded-loops/"><span class="sidebar-num">6</span><span class="sidebar-text">Unbounded Loops</span></a></li><li><a class="sidebar-link" href="/variables-exercises/"><span class="sidebar-num">7</span><span class="sidebar-text">Exercises</span></a></li><li><a class="sidebar-link" href="/python-problems/"><span class="sidebar-num">8</span><span class="sidebar-text">Problems</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Data Science</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/graphes/"><span class="sidebar-num">1</span><span class="sidebar-text">Introduction to Data Visualization</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Methodology</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/word-problem/"><span class="sidebar-num">1</span><span class="sidebar-text">Word problem solving</span></a></li><li><a class="sidebar-link" href="/tracing/"><span class="sidebar-num">2</span><span class="sidebar-text">Tracing a code</span></a></li></ul></div>
+  </aside>
+
+  <main class="main" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="breadcrumbs-sep">›</span><span>Python Lessons</span><span class="breadcrumbs-sep">›</span><span>Bounded Loops</span></nav><article class="content">  <div class="lesson-eyebrow">Python Lessons</div>  <h1>Bounded Loops</h1>  <h2 id="definition">Definition</h2>
+<p>A <strong>bounded loop</strong> repeats a block of instructions a fixed number of times.</p>
+<p>This type of loop is essential in data science when you know in advance how many iterations are needed — for example, when processing each row of a dataset, simulating a fixed number of samples, or training a model for a set number of epochs.</p>
+<h2 id="blueprint">Blueprint</h2>
+<p>In Python, a bounded loop is defined with the keyword <code>for</code>, followed by a variable name (the <strong>loop variable</strong>), the keyword <code>in</code>, and the sequence to iterate over. The line ends with a colon <code>:</code>. Instructions to repeat must be <strong>indented</strong>.</p>
+<pre><code class="language-python">def bound(x):
+    for num in range(10):
+        x = x + 5
+    return x
+
+print(bound(4))
+</code></pre>
+<p>In <code>bound</code>, the instruction <code>x = x + 5</code> on line 3 is repeated 10 times. The loop variable <code>num</code> takes the successive values <code>0, 1, 2, …, 9</code> — that is, 10 values in total.</p>
+<p>The result is the input value <code>4</code>, to which <code>5</code> is added 10 times: <code>4 + 10 × 5 = 54</code>.</p>
+<h2 id="why-bounded-loops-matter">Why bounded loops matter</h2>
+<p>A bounded loop lets Python handle repetition automatically. It prevents you from rewriting the same instruction many times — which would be tedious, error-prone, and sometimes impossible when the number of repetitions grows large.</p>
+<h3 id="without-a-loop">Without a loop</h3>
+<pre><code class="language-python">balance = 1000
+rate = 0.02
+payment = 50
+
+# Month 1
+balance = balance * (1 + rate) - payment
+# Month 2
+balance = balance * (1 + rate) - payment
+# ... (repeated 12 times)
+
+print(&quot;Remaining balance after 1 year:&quot;, balance)
+</code></pre>
+<p>This works, but the same logic is repeated 12 times. To simulate 24 months, you would have to add 12 more lines.</p>
+<h3 id="with-a-bounded-loop">With a bounded loop</h3>
+<pre><code class="language-python">def left_to_pay(initial_amount, rate, payment, months_passed):
+    balance = initial_amount
+    for month in range(months_passed):
+        balance = balance * (1 + rate) - payment
+    return balance
+
+print(&quot;Remaining balance after 1 year:&quot;,
+      left_to_pay(1000, 0.02, 50, 12))
+print(&quot;Remaining balance after 2 years:&quot;,
+      left_to_pay(1000, 0.02, 50, 24))
+</code></pre>
+<h2 id="the-range-function">The <code>range</code> function</h2>
+<p><code>range()</code> generates a sequence of integers used in bounded loops:</p>
+<ul>
+<li><code>range(n)</code> — integers from <code>0</code> (included) to <code>n</code> (excluded).</li>
+<li><code>range(a, b)</code> — integers from <code>a</code> (included) to <code>b</code> (excluded).</li>
+<li><code>range(a, b, p)</code> — integers from <code>a</code> (included) to <code>b</code> (excluded) with step <code>p</code> (which may be negative).</li>
+</ul>
+<pre><code class="language-python">for i in range(5):
+    print(i)            # 0, 1, 2, 3, 4
+
+for j in range(3, 6):
+    print(j)            # 3, 4, 5
+
+for k in range(8, -2, -3):
+    print(k)            # 8, 5, 2, -1
+</code></pre>
+<h2 id="loop-variable-and-accumulators">Loop variable and accumulators</h2>
+<p>The <strong>loop variable</strong> changes value at each iteration — it can represent time steps, trials, or indices.</p>
+<p>An <strong>accumulator</strong> is a variable initialized before the loop that stores a running total or progressive result.</p>
+<pre><code class="language-python">def sum_first_integers(n):
+    total = 0
+    for i in range(n + 1):
+        total = total + i
+    return total
+
+print(sum_first_integers(6))     # 21
+print(sum_first_integers(100))   # 5050
+</code></pre>
+<p>In this example, <code>total</code> is the accumulator and <code>i</code> is the loop variable.</p>  <nav class="lesson-nav" aria-label="Lesson navigation"><a class="lesson-nav-item lesson-nav-item--prev" href="/conditionals/">  <div class="lesson-nav-label">← Previous</div>  <div class="lesson-nav-title">Booleans and Conditionals</div></a><a class="lesson-nav-item lesson-nav-item--next" href="/unbounded-loops/">  <div class="lesson-nav-label">Next →</div>  <div class="lesson-nav-title">Unbounded Loops</div></a></nav></article>
+  </main>
+
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link" href="#definition">Definition</a></li><li><a class="toc-link" href="#blueprint">Blueprint</a></li><li><a class="toc-link" href="#why-bounded-loops-matter">Why bounded loops matter</a></li><li class="toc-h3"><a class="toc-link" href="#without-a-loop">Without a loop</a></li><li class="toc-h3"><a class="toc-link" href="#with-a-bounded-loop">With a bounded loop</a></li><li><a class="toc-link" href="#the-range-function">The range function</a></li><li><a class="toc-link" href="#loop-variable-and-accumulators">Loop variable and accumulators</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>© 2026 Thinking in Data. Open educational resource.</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/operators/">Get started</a>
+      <a href="/python-problems/">Practice problems</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markdown.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-latex.min.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

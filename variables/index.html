@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Variables and Assignment — Thinking in Data</title>
+<meta name="description" content="In computer science, a variable is a memory space that has a name and stores a value. It can only hold one value at a time, and that value can change while the…">
+<link rel="canonical" href="https://data-science-curriculum.org/variables/">
+<meta property="og:title" content="Variables and Assignment — Thinking in Data">
+<meta property="og:description" content="In computer science, a variable is a memory space that has a name and stores a value. It can only hold one value at a time, and that value can change while the…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://data-science-curriculum.org/variables/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  // Apply theme before render to prevent flash
+  (function() {
+    try {
+      var t = localStorage.getItem('tid-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-site-root="/">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">π</span>
+      <span class="brand-text">
+        <span>Thinking in Data</span>
+        <small>A Python Journey from Logic to Insight</small>
+      </span>
+    </a>
+    <span class="header-spacer"></span>
+
+    <div class="header-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" class="search-input" placeholder="Search lessons…  (⌘K)" aria-label="Search">
+      <div class="search-results" role="listbox" aria-label="Search results"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn menu-btn" type="button" data-action="toggle-menu" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/" aria-label="GitHub repository" rel="noopener" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.79 23.4c.6.11.82-.26.82-.58v-2c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 016 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0012 .3"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-action="toggle-theme" aria-label="Toggle theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-section"><h3 class="sidebar-title">Markup Languages</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/notebook/"><span class="sidebar-num">1</span><span class="sidebar-text">Notebooks and Colab</span></a></li><li><a class="sidebar-link" href="/markdown/"><span class="sidebar-num">2</span><span class="sidebar-text">Markdown</span></a></li><li><a class="sidebar-link" href="/latex/"><span class="sidebar-num">3</span><span class="sidebar-text">LaTeX</span></a></li><li><a class="sidebar-link" href="/markup-languages-exercises/"><span class="sidebar-num">4</span><span class="sidebar-text">Exercises</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Python Lessons</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/operators/"><span class="sidebar-num">1</span><span class="sidebar-text">Operators and types</span></a></li><li><a class="sidebar-link is-active" href="/variables/"><span class="sidebar-num">2</span><span class="sidebar-text">Variables and Assignment</span></a></li><li><a class="sidebar-link" href="/functions/"><span class="sidebar-num">3</span><span class="sidebar-text">Functions</span></a></li><li><a class="sidebar-link" href="/conditionals/"><span class="sidebar-num">4</span><span class="sidebar-text">Booleans and Conditionals</span></a></li><li><a class="sidebar-link" href="/bounded-loops/"><span class="sidebar-num">5</span><span class="sidebar-text">Bounded Loops</span></a></li><li><a class="sidebar-link" href="/unbounded-loops/"><span class="sidebar-num">6</span><span class="sidebar-text">Unbounded Loops</span></a></li><li><a class="sidebar-link" href="/variables-exercises/"><span class="sidebar-num">7</span><span class="sidebar-text">Exercises</span></a></li><li><a class="sidebar-link" href="/python-problems/"><span class="sidebar-num">8</span><span class="sidebar-text">Problems</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Data Science</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/graphes/"><span class="sidebar-num">1</span><span class="sidebar-text">Introduction to Data Visualization</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Methodology</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/word-problem/"><span class="sidebar-num">1</span><span class="sidebar-text">Word problem solving</span></a></li><li><a class="sidebar-link" href="/tracing/"><span class="sidebar-num">2</span><span class="sidebar-text">Tracing a code</span></a></li></ul></div>
+  </aside>
+
+  <main class="main" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="breadcrumbs-sep">›</span><span>Python Lessons</span><span class="breadcrumbs-sep">›</span><span>Variables and Assignment</span></nav><article class="content">  <div class="lesson-eyebrow">Python Lessons</div>  <h1>Variables and Assignment</h1>  <h2 id="what-is-a-variable">What is a variable?</h2>
+<p>In computer science, a variable is a memory space that has a <strong>name</strong> and stores a <strong>value</strong>. It can only hold one value at a time, and that value can change while the program runs. A variable is created using the assignment operator <code>=</code>.</p>
+<div class="callout"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="callout-body"><div class="callout-title">Analogy</div><p>A variable is like a labeled box:</p></div></div>
+
+<pre><code>- The **name** is the label and lets you find it later.
+- The **value** is its content. It can be changed.
+</code></pre>
+<pre><code class="language-python">age = 15
+print(age)
+</code></pre>
+<p><strong>Execution sequence:</strong></p>
+<ol>
+<li>Python creates a storage location named <code>age</code>.</li>
+<li>The value <code>15</code> is stored in this location.</li>
+<li><code>print()</code> retrieves and displays the value: <code>15</code>.</li>
+</ol>
+<div class="callout callout--warn"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="callout-body"><div class="callout-title">= is not equality</div><p>The assignment operator <code>=</code> does <strong>not</strong> denote mathematical equality. It is an instruction to store a value in a variable.</p></div></div>
+
+<h2 id="the-problem-variables-solve">The problem variables solve</h2>
+<p>Consider a practical scenario: calculating engagement scores for social-media posts. The platform uses this formula:</p>
+<p><code>engagement = likes × 1.0 + comments × 3.0 + shares × 5.0</code></p>
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th style="text-align: right;">Likes</th>
+<th style="text-align: right;">Comments</th>
+<th style="text-align: right;">Shares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>@TechReviewer</td>
+<td style="text-align: right;">1,240</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td>@FoodBlogger</td>
+<td style="text-align: right;">2,350</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">67</td>
+</tr>
+</tbody>
+</table>
+<h3 id="approach-1-without-variables">Approach 1 — without variables</h3>
+<pre><code class="language-python">print((1240 * 1.0) + (89 * 3.0) + (34 * 5.0))
+print((2350 * 1.0) + (156 * 3.0) + (67 * 5.0))
+</code></pre>
+<p><strong>Problem.</strong> If the platform decides shares should now count <code>7.0</code> instead of <code>5.0</code>, you must find and replace <code>5.0</code> in every calculation. With 50 users analyzed daily, that's 50 places to update — and if you miss one, results are inconsistent.</p>
+<h3 id="approach-2-with-variables">Approach 2 — with variables</h3>
+<pre><code class="language-python"># Define the logic once
+like_weight = 1.0
+comment_weight = 3.0
+share_weight = 5.0
+
+# Apply to different users
+tech_score = (1240 * like_weight) + (89 * comment_weight) + (34 * share_weight)
+food_score = (2350 * like_weight) + (156 * comment_weight) + (67 * share_weight)
+
+print(tech_score, food_score)
+</code></pre>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>Single source of truth: the model is defined once, at the top.</li>
+<li>Instant updates: change one line and all calculations reflect it.</li>
+<li>No inconsistencies: impossible to use old weights anywhere.</li>
+<li>Clear intent: <code>share_weight</code> is more meaningful than <code>5.0</code>.</li>
+</ul>
+<div class="callout callout--success"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="callout-body"><div class="callout-title">Key principle</div><p>Variables enable the <strong>define-once, use-everywhere</strong> paradigm — fundamental to efficient data analysis and a major source of bug-prevention.</p></div></div>
+
+<h2 id="variable-reassignment">Variable reassignment</h2>
+<p>A variable's value can be changed through reassignment. The statement <code>variable = variable + 5</code> follows this execution sequence:</p>
+<ol>
+<li>Evaluate the right side: retrieve the current value of <code>variable</code>, add <code>5</code>.</li>
+<li>Store the computed result back into <code>variable</code>.</li>
+<li>The previous value is permanently replaced.</li>
+</ol>
+<p><strong>Example — bank account.</strong> Initial balance €1,000, deposit €500, then withdrawal €200:</p>
+<pre><code class="language-python">balance_in_dollars = 1000
+balance_in_dollars = balance_in_dollars + 500
+balance_in_dollars = balance_in_dollars - 200
+print(balance_in_dollars)
+</code></pre>
+<h2 id="variable-types">Variable types</h2>
+<p>Python determines a variable's type based on the value assigned to it.</p>
+<pre><code class="language-python">student_name = &quot;Alan&quot;   # str
+age = 15                # int
+height = 1.65           # float
+
+print(student_name, age, height)
+print(type(student_name), type(age), type(height))
+</code></pre>
+<p>The <code>type()</code> function reveals that Python has automatically assigned the appropriate type to each variable based on its value.</p>
+<h2 id="naming-convention">Naming convention</h2>
+<p><strong>Rules (enforced by Python):</strong></p>
+<ul>
+<li>Names must begin with a letter or underscore (not a digit).</li>
+<li>Names may contain only letters, digits, and underscores.</li>
+<li>Names are case-sensitive: <code>age</code> and <code>Age</code> are different variables.</li>
+<li>Reserved keywords (<code>print</code>, <code>if</code>, <code>for</code>, …) cannot be used as variable names.</li>
+</ul>
+<p><strong>Style (recommended for readability):</strong></p>
+<ul>
+<li>Use lowercase letters with underscores between words: <code>student_age</code>.</li>
+<li>Choose descriptive names that include units when relevant: <code>price_in_dollars</code> instead of <code>x</code>.</li>
+<li>Avoid ambiguous abbreviations. Be consistent.</li>
+</ul>
+<h3 id="poor-vs-effective-naming">Poor vs. effective naming</h3>
+<pre><code class="language-python"># Poor — unclear, non-descriptive
+x = &quot;Alan&quot;
+s = 85
+n = 1.65
+
+# Effective — clear and self-documenting
+student_name = &quot;Alan&quot;
+test_score = 85
+height_meters = 1.65
+</code></pre>
+<p>The second approach requires no comments to understand each variable's purpose — the principle of <strong>self-documenting code</strong>.</p>
+<h2 id="tracing-code">Tracing code</h2>
+<p><strong>Tracing</strong> is the process of following program execution line by line, manually tracking the value of each variable at each step without actually running the code.</p>
+<p>This technique is essential to:</p>
+<ul>
+<li>Understand complex logic.</li>
+<li>Predict program output before execution.</li>
+<li>Identify logical errors (bugs).</li>
+<li>Verify the code performs as intended.</li>
+</ul>
+<h3 id="methodology">Methodology</h3>
+<ol>
+<li>Construct a table with one column for each variable.</li>
+<li>Examine each line sequentially from top to bottom.</li>
+<li>For every assignment statement:<ol>
+<li>Evaluate the right side using current variable values.</li>
+<li>Update the appropriate column with the new value.</li>
+</ol>
+</li>
+<li>Continue until all lines are processed.</li>
+</ol>
+<p><strong>Practice — trace this before running:</strong></p>
+<pre><code class="language-python">x = 10
+y = 5
+x = x + y
+y = x - 3
+print(x, y)
+</code></pre>
+<h2 id="common-mistakes">Common mistakes</h2>
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Using before defining</div><pre><code class="language-python">print(score)
+score = 100
+</code></pre>
+<p><strong>Fix:</strong> create a variable before you use it.</p></div></div>
+
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Case sensitivity</div><pre><code class="language-python">Age = 15
+age = age + 1   # NameError: name 'age' is not defined
+</code></pre>
+<p><code>Age</code> and <code>age</code> are different. Use lowercase consistently.</p></div></div>
+
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Typos</div><pre><code class="language-python">student_name = &quot;Alan&quot;
+print(studnet_name)   # NameError
+</code></pre>
+<p>Check spelling carefully.</p></div></div>  <nav class="lesson-nav" aria-label="Lesson navigation"><a class="lesson-nav-item lesson-nav-item--prev" href="/operators/">  <div class="lesson-nav-label">← Previous</div>  <div class="lesson-nav-title">Operators and types</div></a><a class="lesson-nav-item lesson-nav-item--next" href="/functions/">  <div class="lesson-nav-label">Next →</div>  <div class="lesson-nav-title">Functions</div></a></nav></article>
+  </main>
+
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link" href="#what-is-a-variable">What is a variable?</a></li><li><a class="toc-link" href="#the-problem-variables-solve">The problem variables solve</a></li><li class="toc-h3"><a class="toc-link" href="#approach-1-without-variables">Approach 1 — without variables</a></li><li class="toc-h3"><a class="toc-link" href="#approach-2-with-variables">Approach 2 — with variables</a></li><li><a class="toc-link" href="#variable-reassignment">Variable reassignment</a></li><li><a class="toc-link" href="#variable-types">Variable types</a></li><li><a class="toc-link" href="#naming-convention">Naming convention</a></li><li class="toc-h3"><a class="toc-link" href="#poor-vs-effective-naming">Poor vs. effective naming</a></li><li><a class="toc-link" href="#tracing-code">Tracing code</a></li><li class="toc-h3"><a class="toc-link" href="#methodology">Methodology</a></li><li><a class="toc-link" href="#common-mistakes">Common mistakes</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>© 2026 Thinking in Data. Open educational resource.</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/operators/">Get started</a>
+      <a href="/python-problems/">Practice problems</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markdown.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-latex.min.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

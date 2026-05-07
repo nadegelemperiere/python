@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Functions — Thinking in Data</title>
+<meta name="description" content="A function is a reusable block of code characterized by four components:">
+<link rel="canonical" href="https://data-science-curriculum.org/functions/">
+<meta property="og:title" content="Functions — Thinking in Data">
+<meta property="og:description" content="A function is a reusable block of code characterized by four components:">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://data-science-curriculum.org/functions/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  // Apply theme before render to prevent flash
+  (function() {
+    try {
+      var t = localStorage.getItem('tid-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-site-root="/">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">π</span>
+      <span class="brand-text">
+        <span>Thinking in Data</span>
+        <small>A Python Journey from Logic to Insight</small>
+      </span>
+    </a>
+    <span class="header-spacer"></span>
+
+    <div class="header-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" class="search-input" placeholder="Search lessons…  (⌘K)" aria-label="Search">
+      <div class="search-results" role="listbox" aria-label="Search results"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn menu-btn" type="button" data-action="toggle-menu" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/" aria-label="GitHub repository" rel="noopener" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.79 23.4c.6.11.82-.26.82-.58v-2c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 016 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0012 .3"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-action="toggle-theme" aria-label="Toggle theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-section"><h3 class="sidebar-title">Markup Languages</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/notebook/"><span class="sidebar-num">1</span><span class="sidebar-text">Notebooks and Colab</span></a></li><li><a class="sidebar-link" href="/markdown/"><span class="sidebar-num">2</span><span class="sidebar-text">Markdown</span></a></li><li><a class="sidebar-link" href="/latex/"><span class="sidebar-num">3</span><span class="sidebar-text">LaTeX</span></a></li><li><a class="sidebar-link" href="/markup-languages-exercises/"><span class="sidebar-num">4</span><span class="sidebar-text">Exercises</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Python Lessons</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/operators/"><span class="sidebar-num">1</span><span class="sidebar-text">Operators and types</span></a></li><li><a class="sidebar-link" href="/variables/"><span class="sidebar-num">2</span><span class="sidebar-text">Variables and Assignment</span></a></li><li><a class="sidebar-link is-active" href="/functions/"><span class="sidebar-num">3</span><span class="sidebar-text">Functions</span></a></li><li><a class="sidebar-link" href="/conditionals/"><span class="sidebar-num">4</span><span class="sidebar-text">Booleans and Conditionals</span></a></li><li><a class="sidebar-link" href="/bounded-loops/"><span class="sidebar-num">5</span><span class="sidebar-text">Bounded Loops</span></a></li><li><a class="sidebar-link" href="/unbounded-loops/"><span class="sidebar-num">6</span><span class="sidebar-text">Unbounded Loops</span></a></li><li><a class="sidebar-link" href="/variables-exercises/"><span class="sidebar-num">7</span><span class="sidebar-text">Exercises</span></a></li><li><a class="sidebar-link" href="/python-problems/"><span class="sidebar-num">8</span><span class="sidebar-text">Problems</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Data Science</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/graphes/"><span class="sidebar-num">1</span><span class="sidebar-text">Introduction to Data Visualization</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Methodology</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/word-problem/"><span class="sidebar-num">1</span><span class="sidebar-text">Word problem solving</span></a></li><li><a class="sidebar-link" href="/tracing/"><span class="sidebar-num">2</span><span class="sidebar-text">Tracing a code</span></a></li></ul></div>
+  </aside>
+
+  <main class="main" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="breadcrumbs-sep">›</span><span>Python Lessons</span><span class="breadcrumbs-sep">›</span><span>Functions</span></nav><article class="content">  <div class="lesson-eyebrow">Python Lessons</div>  <h1>Functions</h1>  <h2 id="what-is-a-function">What is a function?</h2>
+<p>A function is a reusable block of code characterized by four components:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th style="text-align: center;">Cardinality</th>
+<th style="text-align: center;">Required?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td style="text-align: center;">exactly 1</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td style="text-align: center;">0 to ∞</td>
+<td style="text-align: center;">optional</td>
+</tr>
+<tr>
+<td>Instructions</td>
+<td style="text-align: center;">at least 1</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr>
+<td>Return values</td>
+<td style="text-align: center;">0 to ∞</td>
+<td style="text-align: center;">optional</td>
+</tr>
+</tbody>
+</table>
+<div class="callout"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="callout-body"><div class="callout-title">Analogy</div><p>A function is like a recipe:</p></div></div>
+
+<pre><code>- The recipe has a **name**.
+- It needs **ingredients**: these are the parameters.
+- You follow the **steps**: these are the instructions.
+- You get a **meal** at the end: this is what's returned.
+
+Once you have the recipe, you can make cookies any time — just give it the ingredients!
+</code></pre>
+<h3 id="simple-example">Simple example</h3>
+<pre><code class="language-python">def compute_mean(value1, value2):
+    result = (value1 + value2) / 2
+    return result
+
+mean = compute_mean(2, 4)
+print(mean)
+</code></pre>
+<ul>
+<li><code>def compute_mean(value1, value2):</code> defines a function named <code>compute_mean</code> with two parameters.</li>
+<li><code>result = (value1 + value2) / 2</code> is the instruction step that computes the average and stores it in a variable named <code>result</code>.</li>
+<li><code>return result</code> is the final instruction step which specifies the output value.</li>
+<li><code>compute_mean(2, 4)</code> executes the function with specific values.</li>
+<li>The returned value is stored in the variable <code>mean</code>.</li>
+</ul>
+<h2 id="why-functions-matter">Why functions matter</h2>
+<p>Imagine a program that calculates rectangular areas for several rooms.</p>
+<h3 id="approach-1-repetitive-code">Approach 1 — repetitive code</h3>
+<pre><code class="language-python"># Living room area
+length1 = 5
+width1 = 4
+area1 = length1 * width1
+
+# Bedroom area
+length2 = 3.5
+width2 = 3
+area2 = length2 * width2
+
+# Kitchen area
+length3 = 4
+width3 = 3.5
+area3 = length3 * width3
+
+print(area1, area2, area3)
+</code></pre>
+<p><strong>Problems:</strong></p>
+<ul>
+<li>The calculation <code>length * width</code> appears three times.</li>
+<li>Six variables track three calculations.</li>
+<li>Each repetition introduces potential transcription errors.</li>
+<li>Modifying the formula requires updating multiple locations.</li>
+<li>Code readability deteriorates as repetitions increase.</li>
+</ul>
+<h3 id="approach-2-function-based-code">Approach 2 — function-based code</h3>
+<pre><code class="language-python">def calculate_area(length, width):
+    area = length * width
+    return area
+
+area1 = calculate_area(5, 4)
+area2 = calculate_area(3.5, 3)
+area3 = calculate_area(4, 3.5)
+
+print(area1, area2, area3)
+</code></pre>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>The formula exists in a single location.</li>
+<li>Code length is reduced.</li>
+<li>Transcription errors are eliminated.</li>
+<li>Formula modifications require updating only one location.</li>
+<li>Code intent is immediately clear.</li>
+<li>The function can be reused throughout the program.</li>
+</ul>
+<div class="callout callout--success"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="callout-body"><div class="callout-title">DRY — Don't Repeat Yourself</div><p>When identical or similar code appears multiple times, a function should be created to encapsulate that logic. <strong>Rule of thumb:</strong> if code is copied and pasted, it should be converted into a function.</p></div></div>
+
+<h2 id="anatomy-of-a-function">Anatomy of a function</h2>
+<pre><code class="language-python">def function_name(parameter1, parameter2):
+    # Instructions (must be indented by 4 spaces)
+    result = parameter1 + parameter2
+    return result
+</code></pre>
+<p><strong>Syntactic components:</strong></p>
+<ul>
+<li><code>def</code> — keyword starting a function definition.</li>
+<li><code>function_name</code> — identifier (use descriptive names).</li>
+<li><code>(parameter1, parameter2)</code> — parameter list (may be empty).</li>
+<li><code>:</code> — colon concluding the function header.</li>
+<li><strong>Indentation</strong> — every statement of the function body must be indented (4 spaces).</li>
+<li><code>return</code> — transmits the output value(s) and immediately ends the function.</li>
+</ul>
+<h3 id="example-1-zero-parameters-one-return-value">Example 1 — zero parameters, one return value</h3>
+<pre><code class="language-python">def get_pi():
+    return 3.14159
+
+pi_value = get_pi()
+print(&quot;π ≈&quot;, pi_value)
+</code></pre>
+<p>Even without parameters, parentheses <code>()</code> are mandatory.</p>
+<h3 id="example-2-one-parameter-one-return-value">Example 2 — one parameter, one return value</h3>
+<pre><code class="language-python">def square(x):
+    result = x ** 2
+    return result
+
+number = 7
+squared = square(number)
+print(f&quot;{number}² = {squared}&quot;)
+</code></pre>
+<h3 id="example-3-multiple-parameters-one-return-value">Example 3 — multiple parameters, one return value</h3>
+<pre><code class="language-python">def calculate_rectangle_area(length, width):
+    area = length * width
+    return area
+
+room1_area = calculate_rectangle_area(5, 3)
+room2_area = calculate_rectangle_area(10, 4)
+
+print(&quot;Room 1 area:&quot;, room1_area, &quot;square units&quot;)
+print(&quot;Room 2 area:&quot;, room2_area, &quot;square units&quot;)
+</code></pre>
+<h3 id="example-4-multiple-parameters-multiple-return-values">Example 4 — multiple parameters, multiple return values</h3>
+<pre><code class="language-python">def divide_with_remainder(dividend, divisor):
+    quotient = dividend // divisor
+    remainder = dividend % divisor
+    return quotient, remainder
+
+q, r = divide_with_remainder(17, 5)
+print(f&quot;17 ÷ 5 = {q} remainder {r}&quot;)
+</code></pre>
+<p>Multiple return values are implemented as <strong>tuples</strong>. The statement <code>return quotient, remainder</code> creates the tuple <code>(quotient, remainder)</code>, which is unpacked upon assignment.</p>
+<h2 id="naming-convention">Naming convention</h2>
+<p><strong>Effective names:</strong></p>
+<ul>
+<li><code>calculate_average()</code> — describes the operation.</li>
+<li><code>convert_celsius_to_fahrenheit()</code> — clear purpose.</li>
+</ul>
+<p><strong>Ineffective names:</strong></p>
+<ul>
+<li><code>function1()</code> — no semantic meaning.</li>
+<li><code>do_stuff()</code> — vague purpose.</li>
+</ul>
+<p>Use lowercase with underscores separating words (snake_case).</p>
+<h2 id="functions-communicate-through-return-values">Functions communicate through return values</h2>
+<div class="callout callout--warn"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="callout-body"><div class="callout-title">Functions should RETURN, not PRINT</div><p>When you write a function, you create a tool that other parts of your program will use. Functions must give back results so they can be stored, used in calculations, passed to other functions, tested, and verified.</p></div></div>
+
+<p><strong>Bad — using <code>print</code> inside a function:</strong></p>
+<pre><code class="language-python">def calculate_area(length, width):
+    area = length * width
+    print(area)            # NEVER do this!
+
+result = calculate_area(5, 3)   # prints 15 but...
+print(result)                    # None — the function gave nothing back
+double = result * 2              # ERROR — can't multiply None by an int
+</code></pre>
+<p><strong>Good — using <code>return</code>:</strong></p>
+<pre><code class="language-python">def calculate_area(length, width):
+    area = length * width
+    return area
+
+result = calculate_area(5, 3)   # nothing prints — value stored
+print(result)                    # we choose when to display: 15
+double = result * 2              # works perfectly: 30
+</code></pre>
+<p><strong>The rule:</strong></p>
+<ul>
+<li><code>return</code> = the function's output, for the program to use.</li>
+<li><code>print()</code> = displaying information to humans, for viewing only.</li>
+</ul>
+<p>In this course, functions should never contain <code>print</code> statements — except temporarily while debugging.</p>
+<h2 id="calling-functions">Calling functions</h2>
+<p><strong>Definition vs. invocation:</strong></p>
+<ul>
+<li><strong>Definition</strong> (using <code>def</code>): creates the function but does not execute it.</li>
+<li><strong>Invocation</strong> (using the function name with parentheses): executes the function's instructions.</li>
+</ul>
+<div class="callout"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="callout-body"><div class="callout-title">Analogy</div><ul>
+<li>Definition = Writing a recipe in a cookbook.</li>
+<li>Invocation = Actually preparing the meal.</li>
+</ul></div></div>
+
+<pre><code class="language-python"># DEFINITION — creates the function (nothing executed yet)
+def calculate_double(x):
+    return x * 2
+
+# INVOCATION — executes it
+result = calculate_double(5)
+print(&quot;Result:&quot;, result)
+</code></pre>
+<h2 id="functions-calling-other-functions">Functions calling other functions</h2>
+<p>Functions can invoke other functions, enabling the construction of complex programs from simpler components. This is <strong>functional decomposition</strong> (or modular programming).</p>
+<pre><code class="language-python">def square(x):
+    &quot;&quot;&quot;Calculate x².&quot;&quot;&quot;
+    return x ** 2
+
+def sum_of_squares(a, b):
+    &quot;&quot;&quot;Calculate a² + b².&quot;&quot;&quot;
+    return square(a) + square(b)
+
+import math
+def distance_from_origin(x, y):
+    &quot;&quot;&quot;Calculate distance from origin: √(x² + y²).&quot;&quot;&quot;
+    sum_sq = sum_of_squares(x, y)
+    distance = math.sqrt(sum_sq)
+    return distance
+
+dist = distance_from_origin(3, 4)
+print(f&quot;Distance from origin to (3, 4): {dist}&quot;)
+</code></pre>
+<p><strong>Benefits:</strong></p>
+<ul>
+<li>Each function has a single, clear responsibility.</li>
+<li>Functions can be tested independently.</li>
+<li>Code reusability is maximized.</li>
+<li>Complex calculations are decomposed into comprehensible steps.</li>
+</ul>
+<h3 id="frequently-used-python-standard-libraries">Frequently used Python standard libraries</h3>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Purpose</th>
+<th>Example functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>math</code></td>
+<td>Mathematical operations</td>
+<td><code>sqrt()</code>, <code>sin()</code>, <code>pi</code>, <code>ceil()</code></td>
+</tr>
+<tr>
+<td><code>random</code></td>
+<td>Random number generation</td>
+<td><code>randint()</code>, <code>choice()</code>, <code>shuffle()</code></td>
+</tr>
+<tr>
+<td><code>statistics</code></td>
+<td>Statistical calculations</td>
+<td><code>mean()</code>, <code>median()</code>, <code>stdev()</code></td>
+</tr>
+</tbody>
+</table>
+<p>These are <em>standard</em> libraries shipped with Python. Third-party libraries (<code>numpy</code>, <code>pandas</code>, <code>matplotlib</code>, …) require separate installation.</p>
+<h2 id="tracing-function-execution">Tracing function execution</h2>
+<p>Tracing manual execution of code helps you understand program behavior. For functions, track:</p>
+<ol>
+<li>The function invocation location.</li>
+<li>The argument values passed.</li>
+<li>Parameter–argument mapping.</li>
+<li>Line-by-line execution within the function.</li>
+<li>The return value.</li>
+<li>The continuation point after the function completes.</li>
+</ol>
+<h2 id="common-errors">Common errors</h2>
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Omitting parentheses in function calls</div><p>```python
+def greet():
+    return "Hello!"</p></div></div>
+
+<pre><code>message = greet         # references the function object
+print(message)          # &lt;function greet at 0x...&gt;
+
+message = greet()       # parentheses invoke the function
+print(message)          # "Hello!"
+```
+Always include `()` when invoking a function.
+</code></pre>
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Argument count mismatch</div><p>```python
+def add(a, b):
+    return a + b</p></div></div>
+
+<pre><code>add(5)         # TypeError: missing 1 required positional argument
+add(5, 3, 7)   # TypeError: takes 2 positional arguments but 3 were given
+add(5, 3)      # OK
+```
+</code></pre>
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Missing return statement</div><p>```python
+def double(x):
+    result = x * 2
+    # no return!</p></div></div>
+
+<pre><code>answer = double(5)
+print(answer)   # None — not 10!
+```
+If a function should produce a value, include a `return` statement.
+</code></pre>
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Incorrect indentation</div><p>All function-body statements must be indented consistently (4 spaces). Function calls align with <code>def</code>, not with the function body.</p></div></div>
+
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Accessing local variables externally</div><p>```python
+def calculate(x):
+    result = x * 2
+    return result</p></div></div>
+
+<pre><code>answer = calculate(5)
+print(answer)   # 10
+print(result)   # NameError — `result` is local to the function
+```
+Use the returned value; do not attempt to access function-internal variables.
+</code></pre>  <nav class="lesson-nav" aria-label="Lesson navigation"><a class="lesson-nav-item lesson-nav-item--prev" href="/variables/">  <div class="lesson-nav-label">← Previous</div>  <div class="lesson-nav-title">Variables and Assignment</div></a><a class="lesson-nav-item lesson-nav-item--next" href="/conditionals/">  <div class="lesson-nav-label">Next →</div>  <div class="lesson-nav-title">Booleans and Conditionals</div></a></nav></article>
+  </main>
+
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link" href="#what-is-a-function">What is a function?</a></li><li class="toc-h3"><a class="toc-link" href="#simple-example">Simple example</a></li><li><a class="toc-link" href="#why-functions-matter">Why functions matter</a></li><li class="toc-h3"><a class="toc-link" href="#approach-1-repetitive-code">Approach 1 — repetitive code</a></li><li class="toc-h3"><a class="toc-link" href="#approach-2-function-based-code">Approach 2 — function-based code</a></li><li><a class="toc-link" href="#anatomy-of-a-function">Anatomy of a function</a></li><li class="toc-h3"><a class="toc-link" href="#example-1-zero-parameters-one-return-value">Example 1 — zero parameters, one return value</a></li><li class="toc-h3"><a class="toc-link" href="#example-2-one-parameter-one-return-value">Example 2 — one parameter, one return value</a></li><li class="toc-h3"><a class="toc-link" href="#example-3-multiple-parameters-one-return-value">Example 3 — multiple parameters, one return value</a></li><li class="toc-h3"><a class="toc-link" href="#example-4-multiple-parameters-multiple-return-values">Example 4 — multiple parameters, multiple return values</a></li><li><a class="toc-link" href="#naming-convention">Naming convention</a></li><li><a class="toc-link" href="#functions-communicate-through-return-values">Functions communicate through return values</a></li><li><a class="toc-link" href="#calling-functions">Calling functions</a></li><li><a class="toc-link" href="#functions-calling-other-functions">Functions calling other functions</a></li><li class="toc-h3"><a class="toc-link" href="#frequently-used-python-standard-libraries">Frequently used Python standard libraries</a></li><li><a class="toc-link" href="#tracing-function-execution">Tracing function execution</a></li><li><a class="toc-link" href="#common-errors">Common errors</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>© 2026 Thinking in Data. Open educational resource.</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/operators/">Get started</a>
+      <a href="/python-problems/">Practice problems</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markdown.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-latex.min.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

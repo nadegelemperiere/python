@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Booleans and Conditionals — Thinking in Data</title>
+<meta name="description" content="A condition is a Boolean expression that controls whether a block of code is executed or not. A condition is characterized by three components:">
+<link rel="canonical" href="https://data-science-curriculum.org/conditionals/">
+<meta property="og:title" content="Booleans and Conditionals — Thinking in Data">
+<meta property="og:description" content="A condition is a Boolean expression that controls whether a block of code is executed or not. A condition is characterized by three components:">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://data-science-curriculum.org/conditionals/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  // Apply theme before render to prevent flash
+  (function() {
+    try {
+      var t = localStorage.getItem('tid-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-site-root="/">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">π</span>
+      <span class="brand-text">
+        <span>Thinking in Data</span>
+        <small>A Python Journey from Logic to Insight</small>
+      </span>
+    </a>
+    <span class="header-spacer"></span>
+
+    <div class="header-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" class="search-input" placeholder="Search lessons…  (⌘K)" aria-label="Search">
+      <div class="search-results" role="listbox" aria-label="Search results"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn menu-btn" type="button" data-action="toggle-menu" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/" aria-label="GitHub repository" rel="noopener" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.79 23.4c.6.11.82-.26.82-.58v-2c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 016 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0012 .3"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-action="toggle-theme" aria-label="Toggle theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-section"><h3 class="sidebar-title">Markup Languages</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/notebook/"><span class="sidebar-num">1</span><span class="sidebar-text">Notebooks and Colab</span></a></li><li><a class="sidebar-link" href="/markdown/"><span class="sidebar-num">2</span><span class="sidebar-text">Markdown</span></a></li><li><a class="sidebar-link" href="/latex/"><span class="sidebar-num">3</span><span class="sidebar-text">LaTeX</span></a></li><li><a class="sidebar-link" href="/markup-languages-exercises/"><span class="sidebar-num">4</span><span class="sidebar-text">Exercises</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Python Lessons</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/operators/"><span class="sidebar-num">1</span><span class="sidebar-text">Operators and types</span></a></li><li><a class="sidebar-link" href="/variables/"><span class="sidebar-num">2</span><span class="sidebar-text">Variables and Assignment</span></a></li><li><a class="sidebar-link" href="/functions/"><span class="sidebar-num">3</span><span class="sidebar-text">Functions</span></a></li><li><a class="sidebar-link is-active" href="/conditionals/"><span class="sidebar-num">4</span><span class="sidebar-text">Booleans and Conditionals</span></a></li><li><a class="sidebar-link" href="/bounded-loops/"><span class="sidebar-num">5</span><span class="sidebar-text">Bounded Loops</span></a></li><li><a class="sidebar-link" href="/unbounded-loops/"><span class="sidebar-num">6</span><span class="sidebar-text">Unbounded Loops</span></a></li><li><a class="sidebar-link" href="/variables-exercises/"><span class="sidebar-num">7</span><span class="sidebar-text">Exercises</span></a></li><li><a class="sidebar-link" href="/python-problems/"><span class="sidebar-num">8</span><span class="sidebar-text">Problems</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Data Science</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/graphes/"><span class="sidebar-num">1</span><span class="sidebar-text">Introduction to Data Visualization</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Methodology</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/word-problem/"><span class="sidebar-num">1</span><span class="sidebar-text">Word problem solving</span></a></li><li><a class="sidebar-link" href="/tracing/"><span class="sidebar-num">2</span><span class="sidebar-text">Tracing a code</span></a></li></ul></div>
+  </aside>
+
+  <main class="main" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="breadcrumbs-sep">›</span><span>Python Lessons</span><span class="breadcrumbs-sep">›</span><span>Booleans and Conditionals</span></nav><article class="content">  <div class="lesson-eyebrow">Python Lessons</div>  <h1>Booleans and Conditionals</h1>  <h2 id="what-is-a-condition">What is a condition?</h2>
+<p>A condition is a Boolean expression that controls whether a block of code is executed or not. A condition is characterized by three components:</p>
+<ul>
+<li>A <strong>Boolean expression</strong> — evaluates to <code>True</code> or <code>False</code>.</li>
+<li>One or more <strong>code blocks</strong> — the executable instructions.</li>
+<li>A <strong>selection rule</strong> — determines which block runs.</li>
+</ul>
+<pre><code class="language-python">x = 5
+if x &gt; 0:
+    print(&quot;x is positive&quot;)
+</code></pre>
+<h2 id="why-conditions-matter">Why conditions matter</h2>
+<p>Without conditionals, a function can only apply a formula — it always executes the same instructions, regardless of input.</p>
+<pre><code class="language-python">def square(x):
+    return x ** 2
+
+print(square(5))    # 25
+print(square(-3))   # 9
+print(square(0))    # 0
+</code></pre>
+<p>This function always does the same thing: multiply the input by itself. It's a <strong>formula</strong>.</p>
+<p>Some calculations are not formulas — they are <strong>rules</strong>. A rule requires choosing different operations based on the input.</p>
+<p>The absolute value <code>|x|</code> cannot be computed with a single formula:</p>
+<pre><code class="language-python">def absolute_value(x):
+    if x &lt; 0:
+        return -x
+    else:
+        return x
+
+print(absolute_value(-7))   # 7
+print(absolute_value(3))    # 3
+print(absolute_value(0))    # 0
+</code></pre>
+<p>Estimating shipping cost is also a rule:</p>
+<pre><code class="language-python">def shipping_cost(weight):
+    if weight &lt;= 1:
+        return 5
+    elif weight &lt;= 5:
+        return 10
+    else:
+        return 15
+</code></pre>
+<h2 id="anatomy-of-a-conditional">Anatomy of a conditional</h2>
+<pre><code class="language-python">if condition1:
+    # Instructions (must be indented)
+    result = 1
+elif condition2:
+    # Instructions (must be indented)
+    result = 2
+else:
+    # Instructions (must be indented)
+    result = 3
+</code></pre>
+<p><strong>Syntactic components:</strong></p>
+<ul>
+<li><code>if</code> — starts the conditional structure.</li>
+<li>A Boolean expression that evaluates to <code>True</code> or <code>False</code>.</li>
+<li>A colon <code>:</code> marks the end of the condition.</li>
+<li>The indented block contains instructions executed when the condition is <code>True</code>.</li>
+<li><code>elif</code> (optional) — adds alternative conditions, tested sequentially.</li>
+<li><code>else</code> (optional) — runs when all previous conditions are <code>False</code>.</li>
+</ul>
+<pre><code class="language-python"># Minimal: if only
+if x &gt; 0:
+    print(&quot;positive&quot;)
+
+# if/else
+if x &gt; 0:
+    print(&quot;positive&quot;)
+else:
+    print(&quot;not positive&quot;)
+
+# if/elif/elif/else
+if x &gt; 0:
+    print(&quot;positive&quot;)
+elif x &lt; 0:
+    print(&quot;negative&quot;)
+elif x == 0:
+    print(&quot;zero&quot;)
+else:
+    print(&quot;not a number&quot;)
+</code></pre>
+<h2 id="boolean-expressions">Boolean expressions</h2>
+<p>A Boolean expression evaluates to <code>True</code> or <code>False</code>. They are the building blocks of conditions — they answer yes/no questions about data.</p>
+<pre><code class="language-python">score = 85
+temperature = 30
+age = 16
+
+print(score &gt;= 80)      # True
+print(temperature &lt; 0)  # False
+print(age == 18)        # False
+print(score &gt; 70)       # True
+</code></pre>
+<h3 id="comparison-operators">Comparison operators</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+<th style="text-align: center;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>==</code></td>
+<td>equal to</td>
+<td><code>5 == 5</code></td>
+<td style="text-align: center;">True</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>!=</code></td>
+<td>not equal to</td>
+<td><code>5 != 3</code></td>
+<td style="text-align: center;">True</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>&lt;</code></td>
+<td>less than</td>
+<td><code>3 &lt; 8</code></td>
+<td style="text-align: center;">True</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>&gt;</code></td>
+<td>greater than</td>
+<td><code>10 &gt; 12</code></td>
+<td style="text-align: center;">False</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>&lt;=</code></td>
+<td>less or equal</td>
+<td><code>7 &lt;= 7</code></td>
+<td style="text-align: center;">True</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>&gt;=</code></td>
+<td>greater or equal</td>
+<td><code>9 &gt;= 4</code></td>
+<td style="text-align: center;">True</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout--warn"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="callout-body"><div class="callout-title">= vs. ==</div><ul>
+<li><code>=</code> assigns a value to a variable.</li>
+<li><code>==</code> compares two values.</li>
+</ul></div></div>
+
+<pre><code>```python
+a = 10
+print(a)         # 10
+print(a == 10)   # True
+```
+</code></pre>
+<h2 id="boolean-operators">Boolean operators</h2>
+<p>Boolean operators combine or modify Boolean expressions. Python has three: <code>and</code>, <code>or</code>, <code>not</code>.</p>
+<h3 id="and"><code>and</code></h3>
+<p><code>A and B</code> is <code>True</code> only if both <code>A</code> and <code>B</code> are <code>True</code>:</p>
+<pre><code class="language-python">x = 12
+condition = (x &gt; 10) and (x % 2 == 0)
+print(condition)        # True
+</code></pre>
+<h3 id="or"><code>or</code></h3>
+<p><code>A or B</code> is <code>True</code> if at least one of them is <code>True</code>:</p>
+<pre><code class="language-python">x = 7
+condition = (x &lt; 0) or (x &gt; 5)
+print(condition)        # True
+</code></pre>
+<h3 id="not"><code>not</code></h3>
+<p><code>not A</code> reverses the Boolean value of <code>A</code>:</p>
+<pre><code class="language-python">x = 0
+condition = not (x &gt; 0)
+print(condition)        # True
+</code></pre>
+<h3 id="combining-boolean-operators">Combining Boolean operators</h3>
+<pre><code class="language-python">score = 75
+if score &gt;= 50 and score &lt; 80:
+    grade = &quot;pass&quot;
+else:
+    grade = &quot;other&quot;
+print(grade)            # &quot;pass&quot;
+</code></pre>
+<h3 id="operator-precedence">Operator precedence</h3>
+<p>When several Boolean operators appear in the same expression, Python applies them in this order:</p>
+<ol>
+<li><code>not</code></li>
+<li><code>and</code></li>
+<li><code>or</code></li>
+</ol>
+<p>Use parentheses to remove ambiguity and improve readability.</p>
+<pre><code class="language-python">a, b, c = 5, 10, 5
+result = (a == b) or (a == c and b &gt; 0)
+print(result)           # True
+</code></pre>
+<h2 id="tracing-a-conditional">Tracing a conditional</h2>
+<p>Tracing requires identifying which conditions are evaluated, their Boolean result, and which block is executed.</p>
+<pre><code class="language-python">score = 72
+
+if score &gt;= 80:
+    result = &quot;A&quot;
+elif score &gt;= 60:
+    result = &quot;B&quot;
+else:
+    result = &quot;C&quot;
+
+print(result)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Step</th>
+<th style="text-align: center;">Line</th>
+<th>Instruction</th>
+<th style="text-align: center;">score</th>
+<th style="text-align: center;">result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td><code>score = 72</code></td>
+<td style="text-align: center;">72</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td><code>72 &gt;= 80</code> → False</td>
+<td style="text-align: center;">72</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td><code>72 &gt;= 60</code> → True</td>
+<td style="text-align: center;">72</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td><code>result = "B"</code></td>
+<td style="text-align: center;">72</td>
+<td style="text-align: center;">B</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key observations:</strong> conditions are tested sequentially, only one branch executes, all other branches are skipped.</p>
+<h2 id="common-errors">Common errors</h2>
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Assignment (`=`) instead of comparison (`==`)</div><p>```python
+if x = 10:        # SyntaxError
+    ...</p></div></div>
+
+<pre><code>if x == 10:       # OK
+    ...
+```
+</code></pre>
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Missing colon</div><p>The colon <code>:</code> is mandatory after <code>if</code>, <code>elif</code>, and <code>else</code>.</p></div></div>
+
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Incorrect indentation</div><p>Code inside an <code>if</code> block must be indented (4 spaces standard). Without indentation, Python raises <code>IndentationError</code>.</p></div></div>
+
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">elif after else</div><p><code>else</code> must always be the <strong>last</strong> clause. Once you use <code>else</code>, you cannot add more conditions with <code>elif</code>.</p></div></div>
+
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Broad before specific (dead code)</div><p>```python
+def classify(score):
+    if score &gt;= 60:        # Too broad — catches everything ≥ 60
+        return "Pass"
+    elif score &gt;= 80:      # DEAD CODE — never reached
+        return "Good"
+    elif score &gt;= 90:      # DEAD CODE — never reached
+        return "Excellent"</p></div></div>
+
+<pre><code>classify(95)               # "Pass" — wrong!
+```
+
+Order conditions from **most restrictive** to **least restrictive**:
+
+```python
+def classify(score):
+    if score &gt;= 90:
+        return "Excellent"
+    elif score &gt;= 80:
+        return "Good"
+    elif score &gt;= 60:
+        return "Pass"
+    else:
+        return "Fail"
+```
+</code></pre>
+<div class="callout callout--error"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="callout-body"><div class="callout-title">Using if instead of elif (non-exclusive conditions)</div><p>```python
+def get_grade(score):
+    grade = "F"
+    if score &gt;= 90:
+        grade = "A"
+    if score &gt;= 80:        # checked anyway!
+        grade = "B"
+    if score &gt;= 70:
+        grade = "C"
+    if score &gt;= 60:
+        grade = "D"
+    return grade</p></div></div>
+
+<pre><code>get_grade(95)              # "D" — wrong!
+```
+
+Use `elif` when conditions are mutually exclusive — only one should execute.
+
+```python
+def get_grade(score):
+    if score &gt;= 90:
+        return "A"
+    elif score &gt;= 80:
+        return "B"
+    elif score &gt;= 70:
+        return "C"
+    elif score &gt;= 60:
+        return "D"
+    else:
+        return "F"
+```
+</code></pre>  <nav class="lesson-nav" aria-label="Lesson navigation"><a class="lesson-nav-item lesson-nav-item--prev" href="/functions/">  <div class="lesson-nav-label">← Previous</div>  <div class="lesson-nav-title">Functions</div></a><a class="lesson-nav-item lesson-nav-item--next" href="/bounded-loops/">  <div class="lesson-nav-label">Next →</div>  <div class="lesson-nav-title">Bounded Loops</div></a></nav></article>
+  </main>
+
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link" href="#what-is-a-condition">What is a condition?</a></li><li><a class="toc-link" href="#why-conditions-matter">Why conditions matter</a></li><li><a class="toc-link" href="#anatomy-of-a-conditional">Anatomy of a conditional</a></li><li><a class="toc-link" href="#boolean-expressions">Boolean expressions</a></li><li class="toc-h3"><a class="toc-link" href="#comparison-operators">Comparison operators</a></li><li><a class="toc-link" href="#boolean-operators">Boolean operators</a></li><li class="toc-h3"><a class="toc-link" href="#and">and</a></li><li class="toc-h3"><a class="toc-link" href="#or">or</a></li><li class="toc-h3"><a class="toc-link" href="#not">not</a></li><li class="toc-h3"><a class="toc-link" href="#combining-boolean-operators">Combining Boolean operators</a></li><li class="toc-h3"><a class="toc-link" href="#operator-precedence">Operator precedence</a></li><li><a class="toc-link" href="#tracing-a-conditional">Tracing a conditional</a></li><li><a class="toc-link" href="#common-errors">Common errors</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>© 2026 Thinking in Data. Open educational resource.</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/operators/">Get started</a>
+      <a href="/python-problems/">Practice problems</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markdown.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-latex.min.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

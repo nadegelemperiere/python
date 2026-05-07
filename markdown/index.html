@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Markdown — Thinking in Data</title>
+<meta name="description" content="Markdown is a lightweight way to turn plain text into clear, structured documents inside notebooks: titles, emphasis, lists, links, images, tables, quotes —…">
+<link rel="canonical" href="https://data-science-curriculum.org/markdown/">
+<meta property="og:title" content="Markdown — Thinking in Data">
+<meta property="og:description" content="Markdown is a lightweight way to turn plain text into clear, structured documents inside notebooks: titles, emphasis, lists, links, images, tables, quotes —…">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://data-science-curriculum.org/markdown/">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>
+  // Apply theme before render to prevent flash
+  (function() {
+    try {
+      var t = localStorage.getItem('tid-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-site-root="/">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">π</span>
+      <span class="brand-text">
+        <span>Thinking in Data</span>
+        <small>A Python Journey from Logic to Insight</small>
+      </span>
+    </a>
+    <span class="header-spacer"></span>
+
+    <div class="header-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" class="search-input" placeholder="Search lessons…  (⌘K)" aria-label="Search">
+      <div class="search-results" role="listbox" aria-label="Search results"></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn menu-btn" type="button" data-action="toggle-menu" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/" aria-label="GitHub repository" rel="noopener" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.79 23.4c.6.11.82-.26.82-.58v-2c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 016 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0012 .3"/></svg>
+      </a>
+      <button class="icon-btn" type="button" data-action="toggle-theme" aria-label="Toggle theme">
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-section"><h3 class="sidebar-title">Markup Languages</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/notebook/"><span class="sidebar-num">1</span><span class="sidebar-text">Notebooks and Colab</span></a></li><li><a class="sidebar-link is-active" href="/markdown/"><span class="sidebar-num">2</span><span class="sidebar-text">Markdown</span></a></li><li><a class="sidebar-link" href="/latex/"><span class="sidebar-num">3</span><span class="sidebar-text">LaTeX</span></a></li><li><a class="sidebar-link" href="/markup-languages-exercises/"><span class="sidebar-num">4</span><span class="sidebar-text">Exercises</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Python Lessons</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/operators/"><span class="sidebar-num">1</span><span class="sidebar-text">Operators and types</span></a></li><li><a class="sidebar-link" href="/variables/"><span class="sidebar-num">2</span><span class="sidebar-text">Variables and Assignment</span></a></li><li><a class="sidebar-link" href="/functions/"><span class="sidebar-num">3</span><span class="sidebar-text">Functions</span></a></li><li><a class="sidebar-link" href="/conditionals/"><span class="sidebar-num">4</span><span class="sidebar-text">Booleans and Conditionals</span></a></li><li><a class="sidebar-link" href="/bounded-loops/"><span class="sidebar-num">5</span><span class="sidebar-text">Bounded Loops</span></a></li><li><a class="sidebar-link" href="/unbounded-loops/"><span class="sidebar-num">6</span><span class="sidebar-text">Unbounded Loops</span></a></li><li><a class="sidebar-link" href="/variables-exercises/"><span class="sidebar-num">7</span><span class="sidebar-text">Exercises</span></a></li><li><a class="sidebar-link" href="/python-problems/"><span class="sidebar-num">8</span><span class="sidebar-text">Problems</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Data Science</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/graphes/"><span class="sidebar-num">1</span><span class="sidebar-text">Introduction to Data Visualization</span></a></li></ul></div>
+<div class="sidebar-section"><h3 class="sidebar-title">Methodology</h3><ul class="sidebar-list"><li><a class="sidebar-link" href="/word-problem/"><span class="sidebar-num">1</span><span class="sidebar-text">Word problem solving</span></a></li><li><a class="sidebar-link" href="/tracing/"><span class="sidebar-num">2</span><span class="sidebar-text">Tracing a code</span></a></li></ul></div>
+  </aside>
+
+  <main class="main" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="breadcrumbs-sep">›</span><span>Markup Languages</span><span class="breadcrumbs-sep">›</span><span>Markdown</span></nav><article class="content">  <div class="lesson-eyebrow">Markup Languages</div>  <h1>Markdown</h1>  <h2 id="definition">Definition</h2>
+<p>Markdown is a lightweight way to turn plain text into clear, structured documents inside notebooks: titles, emphasis, lists, links, images, tables, quotes — and even formulas.</p>
+<p>In short, it makes work readable, organized, and shareable.</p>
+<p>When a notebook opens, text cells appear formatted (titles, bold, italic, …). Double-clicking a text cell reveals the raw Markdown text with its formatting symbols. While editing, the cell shows a live preview of how the formatted version will look.</p>
+<p>Formatting symbols such as <code>**</code> or <code>#</code> directly affect how the text is displayed.</p>
+<h2 id="titles">Titles</h2>
+<ul>
+<li>Start a line with <code>#</code> followed by a space → main title.</li>
+<li>Start a line with <code>##</code> followed by a space → subtitle.</li>
+<li>Start a line with <code>###</code> followed by a space → heading.</li>
+</ul>
+<p><strong>Example.</strong> After adding the following lines in a text cell, the formatted text shows a hierarchy of titles:</p>
+<pre><code class="language-markdown"># Climate Change Analysis
+## 1. Temperature Trends
+### 1.1 Data Sources
+</code></pre>
+<h2 id="emphasis">Emphasis</h2>
+<ul>
+<li>Surround text with <code>**…**</code> (no space) → <strong>bold</strong>.</li>
+<li>Surround text with <code>*…*</code> (no space) → <em>italic</em>.</li>
+<li>Surround text with <code>~~…~~</code> (no space) → ~~strikethrough~~.</li>
+</ul>
+<pre><code class="language-markdown">This is a **bold** text
+This is an *italic* text
+This is a ~~strikethrough~~ text
+</code></pre>
+<h2 id="lists">Lists</h2>
+<ul>
+<li>Start a line with <code>-</code> or <code>*</code> and a space → unordered list.</li>
+<li>Start a line with <code>1.</code>, <code>2.</code>, <code>3.</code>, … followed by a space → ordered list.</li>
+</ul>
+<pre><code class="language-markdown">1. Data Collection
+2. Data Cleaning
+   - Handle missing values
+   - Remove duplicates
+   - Normalize data
+3. Data Analysis
+   - Descriptive statistics
+   - Correlation matrix
+   - Visualization with matplotlib
+4. Machine Learning
+   - Train/test split
+   - Model selection
+   - Evaluation metrics
+5. Communication of Results
+</code></pre>
+<h2 id="images-and-links">Images and links</h2>
+<p>A <strong>URL</strong> (Uniform Resource Locator) is a web address that indicates the exact location of a resource on the internet. Example: <code>http://www.fasny.org</code>.</p>
+<p>A <strong>hyperlink</strong> is a clickable element — underlined text, a button, or an image — that directs the reader to another online resource defined by its URL.</p>
+<p>To display an image in a notebook, the image must be publicly accessible on the internet (it must have a valid URL).</p>
+<h3 id="syntax">Syntax</h3>
+<ul>
+<li>A link is created with <code>[link text](link url)</code> (no space between <code>]</code> and <code>(</code>).</li>
+<li>An image is added with <code>![alternative text](image url)</code>.</li>
+</ul>
+<pre><code class="language-markdown">[Go To FASNY](https://www.fasny.org)
+![FASNY logo](https://www.fasny.org/logo.png)
+</code></pre>
+<div class="callout callout--warn"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="callout-body"><div class="callout-title">Common pitfall</div><p>The link or image will not display if there is a space between the square brackets and the parentheses.</p></div></div>
+
+<h2 id="tables">Tables</h2>
+<p>A table in Markdown is created using vertical bars (<code>|</code>) to separate columns and hyphens (<code>-</code>) to define the header row.</p>
+<ul>
+<li>The first line contains the column titles.</li>
+<li>The second line uses hyphens to separate the header from the data.</li>
+<li>The following lines contain the table's content.</li>
+</ul>
+<pre><code class="language-markdown">| Name   | Age | City         |
+|--------|-----|--------------|
+| Robert | 27  | New York     |
+| Alan   | 21  | White Plains |
+| George | 34  | Scarsdale    |
+</code></pre>
+<p>The colons (<code>:</code>) in the separator line define column alignment:</p>
+<ul>
+<li>Hyphens starting with <code>:</code> → left-aligned.</li>
+<li>Hyphens surrounded by <code>:</code> → centered.</li>
+<li>Hyphens ending with <code>:</code> → right-aligned.</li>
+</ul>
+<div class="callout callout--warn"><div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="callout-body"><div class="callout-title">Common pitfalls</div><p>The table will not display if rows have a different number of columns, or if there are empty lines between rows.</p></div></div>
+
+<h2 id="code">Code</h2>
+<ul>
+<li>Wrap inline code with single backticks: <code>`code`</code>.</li>
+<li>Use triple backticks at the start and end of a paragraph for a code block.</li>
+<li>Add a language name after the opening backticks to enable syntax coloring.</li>
+</ul>
+<pre><code class="language-markdown">Use `sum(values)` to total a list.
+
+```python
+def sum(values):
+    result = 0
+    for val in values:
+        result += val
+    return result
+```
+</code></pre>
+<p>Formatted code in a text cell is <strong>not executable</strong> — it cannot be run like code in a code cell. Its purpose is illustration, not computation.</p>
+<h2 id="miscellaneous">Miscellaneous</h2>
+<ul>
+<li>A line containing only <code>***</code> draws a separation line.</li>
+<li>Starting each line of a block with <code>&gt;</code> creates a quoted block. A blank line starting with <code>&gt;</code> separates two quoted paragraphs.</li>
+</ul>
+<pre><code class="language-markdown">&gt; Markdown makes notebooks easier to read by mixing explanations with code.
+&gt;
+&gt; Tip: Quotes can include emphasis, lists, and code.
+</code></pre>  <nav class="lesson-nav" aria-label="Lesson navigation"><a class="lesson-nav-item lesson-nav-item--prev" href="/notebook/">  <div class="lesson-nav-label">← Previous</div>  <div class="lesson-nav-title">Notebooks and Colab</div></a><a class="lesson-nav-item lesson-nav-item--next" href="/latex/">  <div class="lesson-nav-label">Next →</div>  <div class="lesson-nav-title">LaTeX</div></a></nav></article>
+  </main>
+
+  <aside class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul class="toc-list"><li><a class="toc-link" href="#definition">Definition</a></li><li><a class="toc-link" href="#titles">Titles</a></li><li><a class="toc-link" href="#emphasis">Emphasis</a></li><li><a class="toc-link" href="#lists">Lists</a></li><li><a class="toc-link" href="#images-and-links">Images and links</a></li><li class="toc-h3"><a class="toc-link" href="#syntax">Syntax</a></li><li><a class="toc-link" href="#tables">Tables</a></li><li><a class="toc-link" href="#code">Code</a></li><li><a class="toc-link" href="#miscellaneous">Miscellaneous</a></li></ul></aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>© 2026 Thinking in Data. Open educational resource.</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/operators/">Get started</a>
+      <a href="/python-problems/">Practice problems</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-clike.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markdown.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-latex.min.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

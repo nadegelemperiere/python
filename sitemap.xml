@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://data-science-curriculum.org/</loc></url>
+  <url><loc>https://data-science-curriculum.org/notebook/</loc></url>
+  <url><loc>https://data-science-curriculum.org/markdown/</loc></url>
+  <url><loc>https://data-science-curriculum.org/latex/</loc></url>
+  <url><loc>https://data-science-curriculum.org/markup-languages-exercises/</loc></url>
+  <url><loc>https://data-science-curriculum.org/operators/</loc></url>
+  <url><loc>https://data-science-curriculum.org/variables/</loc></url>
+  <url><loc>https://data-science-curriculum.org/functions/</loc></url>
+  <url><loc>https://data-science-curriculum.org/conditionals/</loc></url>
+  <url><loc>https://data-science-curriculum.org/bounded-loops/</loc></url>
+  <url><loc>https://data-science-curriculum.org/unbounded-loops/</loc></url>
+  <url><loc>https://data-science-curriculum.org/variables-exercises/</loc></url>
+  <url><loc>https://data-science-curriculum.org/python-problems/</loc></url>
+  <url><loc>https://data-science-curriculum.org/graphes/</loc></url>
+  <url><loc>https://data-science-curriculum.org/word-problem/</loc></url>
+  <url><loc>https://data-science-curriculum.org/tracing/</loc></url>
+</urlset>
